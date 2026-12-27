@@ -9,4 +9,4 @@ Through a proprietary dataset the model will succeed to identify the drown numbe
 juggling well among a large variety of sizes,shapes and positions.
 Have fun!
 
-![Anteprima dell'app Streamlit](pic1.png)
+![Anteprima dell'app Streamlit](images/pic1.png)
