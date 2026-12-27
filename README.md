@@ -2,7 +2,7 @@
 Progetto di Optical Character Recognition, usando un canvas streamlit per disegnare numeri e Tensorflow per l'addestramento
 e l'uso del modello.
 Attraverso un dataset propietario il modello riuscirà a riconoscere i numeri disegnati nel canvas con precisione,
-gestendo bene una grande varietà di dimensioni, forme e posizioni.
+gestendo bene una grande varietà di dimensioni, forme e posizioni. <br>
 Divertitevi!
 
 <p align="center">
