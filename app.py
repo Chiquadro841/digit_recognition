@@ -30,6 +30,10 @@ stroke_width = st.slider(
     value=20
 )
 
+# Inizializza un contatore per resettare il canvas quando premi Cancella
+if "canvas_key" not in st.session_state:
+    st.session_state["canvas_key"] = 0
+
 canvas_result = st_canvas(
     fill_color="rgba(0, 0, 0, 0)",
     stroke_width=stroke_width,
@@ -39,11 +43,23 @@ canvas_result = st_canvas(
     width=280,
     drawing_mode="freedraw",
     return_image_data=True,
-    key="digit_canvas"
+    display_toolbar=False,  # Nasconde la barra tagliata su telefono
+    key=f"digit_canvas_{st.session_state['canvas_key']}"
 )
 
+# PULSANTI AFFIANCATI
+col1, col2 = st.columns(2)
+
+with col1:
+    riconosci_btn = st.button("Riconosci numero", type="primary", use_container_width=True)
+
+with col2:
+    if st.button("Cancella", use_container_width=True):
+        st.session_state["canvas_key"] += 1
+        st.rerun()
+
 # PULSANTE PREVISIONE
-if st.button("Riconosci numero", type="primary"):
+if riconosci_btn:
 
     if canvas_result.image_data is not None:
 
