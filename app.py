@@ -1,5 +1,3 @@
-
-
 import streamlit as st
 import numpy as np
 from PIL import Image
@@ -13,6 +11,10 @@ st.set_page_config(
     layout="centered"
 )
 
+# Inizializza la chiave del canvas nella sessione per poterlo resettare
+if "canvas_key" not in st.session_state:
+    st.session_state["canvas_key"] = 0
+
 # CARICAMENTO MODELLO
 @st.cache_resource
 def load_digit_model():
@@ -24,7 +26,7 @@ model = load_digit_model()
 st.title("Handwritten Digit Recognition")
 st.write("Disegna una cifra da 0 a 9 nel canvas.")
 
-# CANVAS
+# SLIDER SPESSORE
 stroke_width = st.slider(
     "Spessore del tratto",
     min_value=1,
@@ -32,6 +34,7 @@ stroke_width = st.slider(
     value=20
 )
 
+# CANVAS (senza la toolbar scomoda su mobile)
 canvas_result = st_canvas(
     fill_color="rgba(0, 0, 0, 0)",
     stroke_width=stroke_width,
@@ -41,11 +44,23 @@ canvas_result = st_canvas(
     width=280,
     drawing_mode="freedraw",
     return_image_data=True,
-    key="digit_canvas"
+    display_toolbar=False,
+    key=f"digit_canvas_{st.session_state['canvas_key']}"
 )
 
-# PULSANTE PREVISIONE
-if st.button("Riconosci numero", type="primary"):
+# PULSANTI AFFIANCATI (Riconosci e Cancella)
+col1, col2 = st.columns(2)
+
+with col1:
+    riconosci_btn = st.button("Riconosci numero", type="primary", use_container_width=True)
+
+with col2:
+    if st.button("Cancella", use_container_width=True):
+        st.session_state["canvas_key"] += 1
+        st.rerun()
+
+# PREVISIONE
+if riconosci_btn:
 
     if canvas_result.image_data is not None:
 
@@ -73,7 +88,6 @@ if st.button("Riconosci numero", type="primary"):
         )
 
         predicted_class = int(np.argmax(prediction))
-
         confidence = float(np.max(prediction)) * 100
 
         # RISULTATO
