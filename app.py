@@ -43,7 +43,6 @@ canvas_result = st_canvas(
     width=280,
     drawing_mode="freedraw",
     return_image_data=True,
-    display_toolbar=False,  # Nasconde la barra tagliata su telefono
     key=f"digit_canvas_{st.session_state['canvas_key']}"
 )
 
