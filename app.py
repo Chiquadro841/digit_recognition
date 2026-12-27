@@ -1,4 +1,3 @@
-import streamlit as st
 import numpy as np
 from PIL import Image
 from tensorflow.keras.models import load_model
@@ -11,10 +10,6 @@ st.set_page_config(
     layout="centered"
 )
 
-# Inizializza la chiave del canvas nella sessione per poterlo resettare
-if "canvas_key" not in st.session_state:
-    st.session_state["canvas_key"] = 0
-
 # CARICAMENTO MODELLO
 @st.cache_resource
 def load_digit_model():
@@ -26,7 +21,7 @@ model = load_digit_model()
 st.title("Handwritten Digit Recognition")
 st.write("Disegna una cifra da 0 a 9 nel canvas.")
 
-# SLIDER SPESSORE
+# CANVAS
 stroke_width = st.slider(
     "Spessore del tratto",
     min_value=1,
@@ -34,7 +29,6 @@ stroke_width = st.slider(
     value=20
 )
 
-# CANVAS (senza la toolbar scomoda su mobile)
 canvas_result = st_canvas(
     fill_color="rgba(0, 0, 0, 0)",
     stroke_width=stroke_width,
@@ -44,23 +38,11 @@ canvas_result = st_canvas(
     width=280,
     drawing_mode="freedraw",
     return_image_data=True,
-    display_toolbar=False,
-    key=f"digit_canvas_{st.session_state['canvas_key']}"
+    key="digit_canvas"
 )
 
-# PULSANTI AFFIANCATI (Riconosci e Cancella)
-col1, col2 = st.columns(2)
-
-with col1:
-    riconosci_btn = st.button("Riconosci numero", type="primary", use_container_width=True)
-
-with col2:
-    if st.button("Cancella", use_container_width=True):
-        st.session_state["canvas_key"] += 1
-        st.rerun()
-
-# PREVISIONE
-if riconosci_btn:
+# PULSANTE PREVISIONE
+if st.button("Riconosci numero", type="primary"):
 
     if canvas_result.image_data is not None:
 
@@ -88,6 +70,7 @@ if riconosci_btn:
         )
 
         predicted_class = int(np.argmax(prediction))
+
         confidence = float(np.max(prediction)) * 100
 
         # RISULTATO
@@ -110,9 +93,4 @@ if riconosci_btn:
         # Probabilità per ogni cifra
         st.subheader("Probabilità delle classi")
 
-        probabilities = prediction[0]
-
-        st.bar_chart({
-            str(i): float(probabilities[i])
-            for i in range(10)
-        })
+        probabilities = prediction[0] 
