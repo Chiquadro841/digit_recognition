@@ -1,3 +1,4 @@
+import streamlit as st
 import numpy as np
 from PIL import Image
 from tensorflow.keras.models import load_model
@@ -89,6 +90,16 @@ if st.button("Riconosci numero", type="primary"):
             width=140,
             clamp=True
         )
+
+        # Probabilità per ogni cifra
+        st.subheader("Probabilità delle classi")
+
+        probabilities = prediction[0]
+
+        st.bar_chart({
+            str(i): float(probabilities[i])
+            for i in range(10)
+        })
 
         # Probabilità per ogni cifra
         st.subheader("Probabilità delle classi")
