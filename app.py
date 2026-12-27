@@ -1,5 +1,4 @@
-import sys
-sys.path.insert(0, r"C:\Users\DVB\p")
+
 
 import streamlit as st
 import numpy as np
